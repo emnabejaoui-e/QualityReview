@@ -1,10 +1,17 @@
 using Microsoft.AspNetCore.Mvc;
 using SixLabors.ImageSharp;
 using QualityReview.Models;
+using QualityReview.Data;
 namespace QualityReview.Controllers;
 
 public class InspectionsController : Controller
 {
+    private readonly ApplicationDbContext _dbContext;
+
+    public InspectionsController(ApplicationDbContext dbContext)
+    {
+        _dbContext = dbContext;
+    }
     [HttpGet]
     public IActionResult Create()
     {
@@ -32,9 +39,12 @@ public class InspectionsController : Controller
             var inspection = new Inspection
             {
                 FileName = image.FileName,
+                StoredFileName = storedFileName,
                 Width = decodedImage.Width,
                 Height = decodedImage.Height
             };
+            _dbContext.Inspections.Add(inspection);
+            _dbContext.SaveChanges();
 
 
             ViewBag.Message = $"Image received: {image.FileName} ({decodedImage.Width}x{decodedImage.Height})";
