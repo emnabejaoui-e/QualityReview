@@ -1,0 +1,8 @@
+<h1>New Inspection</h1>
+
+<form action="/Inspections/Create" method="post" enctype="multipart/form-data">
+    <label for="image">Inspection Image:</label>
+    <input type="file" id="image" name="image" />
+    <button type="submit">Upload</button>
+</form>
+<p>@ViewBag.Message</p>
